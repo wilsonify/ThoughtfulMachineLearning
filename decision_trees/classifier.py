@@ -89,7 +89,7 @@ class MushroomRegression(MushroomProblem):
     :param Y: target values
     :return: regressor
     """
-    regressor = DecisionTreeRegressor()
+    regressor = DecisionTreeRegressor(random_state=0)
     regressor = regressor.fit(X, Y)
     return regressor
 
@@ -142,7 +142,7 @@ class MushroomForest(MushroomClassifier):
     :param Y: target values
     :return: classifier
     """
-    classifier = RandomForestClassifier(n_jobs=2)
+    classifier = RandomForestClassifier(n_jobs=2, random_state=0)
     classifier = classifier.fit(X, Y)
     return classifier
 
@@ -159,6 +159,6 @@ class MushroomTree(MushroomClassifier):
     :param Y: target values
     :return: classifier
     """
-    classifier = DecisionTreeClassifier()
+    classifier = DecisionTreeClassifier(random_state=0)
     classifier = classifier.fit(X, Y)
     return classifier

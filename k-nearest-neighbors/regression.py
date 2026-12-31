@@ -80,8 +80,8 @@ class RegressionTest(object):
     errors_df = pd.DataFrame({'max': 0, 'min': 0}, index=folds_range)
     for folds in folds_range:
       errors = self.tests(folds)
-      errors_df['max'][folds] = max(errors)
-      errors_df['min'][folds] = min(errors)
+      errors_df.loc[folds, 'max'] = max(errors)
+      errors_df.loc[folds, 'min'] = min(errors)
     errors_df.plot(title='Mean Absolute Error of KNN over different folds_range')
     plt.xlabel('#folds_range')
     plt.ylabel('MAE')

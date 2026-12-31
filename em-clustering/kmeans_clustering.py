@@ -13,7 +13,7 @@ with open('data/annotated_jazz_albums.csv', 'r') as csvfile:
     years.append(row['year'])
     data.append([int(row[key]) for key in headers])
 
-clusters = KMeans(n_clusters=25).fit_predict(data)
+clusters = KMeans(n_clusters=25, random_state=0).fit_predict(data)
 
 with open('data/clustered_kmeans.csv', 'w') as csvfile:
   fieldnames = ['artist_album', 'year', 'cluster']
